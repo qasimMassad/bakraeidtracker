@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindstorm — Bakra Eid Pre-Holiday Goals Tracker</title>
+<meta property="og:title" content="Bakra Eid Pre-Holiday Goals Tracker">
+<meta property="og:description" content="Mindstorm Studios — every goal closed walks the bakra closer to qurbani.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8841A;
+    --saffron-deep: #B85D0E;
+    --saffron-glow: #FAC775;
+    --cream: #FBF5E6;
+    --cream-deep: #F4E8C8;
+    --ink: #2A1810;
+    --ink-soft: #5C3A22;
+    --ink-muted: #8B6B4F;
+    --green-tea: #6B8E4E;
+    --green-deep: #3F5A2C;
+    --rose: #C44A6B;
+    --line: rgba(184, 93, 14, 0.15);
+    --line-strong: rgba(184, 93, 14, 0.35);
+    --surface: #FFFFFF;
+    --surface-warm: #FDF8EC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(250, 199, 117, 0.25) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(196, 74, 107, 0.12) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 920px; margin: 0 auto; }
+  .ornament { text-align: center; color: var(--saffron); font-size: 18px; letter-spacing: 8px; margin: 16px 0 8px; opacity: 0.7; }
+  header { text-align: center; margin-bottom: 32px; padding: 8px 16px 0; }
+  .eyebrow { font-family: 'Amiri', serif; font-size: 14px; color: var(--saffron-deep); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; line-height: 1.1; color: var(--ink); margin-bottom: 12px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--saffron-deep); font-weight: 400; }
+  .subtitle { font-size: 15px; color: var(--ink-soft); max-width: 540px; margin: 0 auto; }
+  .config-warning { background: #FCE8B8; border: 1px solid #D89C2C; color: #7A4A0A; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; }
+  .config-warning code { background: rgba(0,0,0,0.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12.5px; }
+  .hero { background: var(--surface-warm); border: 1px solid var(--line-strong); border-radius: 20px; padding: 24px 24px 20px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .hero::before, .hero::after { content: '✦'; position: absolute; color: var(--saffron); opacity: 0.3; font-size: 20px; }
+  .hero::before { top: 12px; left: 16px; }
+  .hero::after { top: 12px; right: 16px; }
+  .scene-wrap { position: relative; margin: 8px 0 12px; }
+  .scene { width: 100%; height: 180px; display: block; }
+  .quip { text-align: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; color: var(--saffron-deep); margin-top: 8px; min-height: 24px; transition: opacity 0.3s; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; position: relative; }
+  .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ink-muted); margin-bottom: 6px; font-weight: 500; }
+  .metric-value { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 500; color: var(--ink); line-height: 1; }
+  .metric.accent .metric-value { color: var(--saffron-deep); }
+  .id-bar { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .id-bar label { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+  .id-bar select { font-family: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-warm); color: var(--ink); cursor: pointer; font-weight: 500; }
+  .id-bar select:focus { outline: 2px solid var(--saffron); outline-offset: 1px; }
+  .live-status { margin-left: auto; font-size: 12px; color: var(--ink-muted); display: flex; align-items: center; gap: 6px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-tea); animation: pulse 2s infinite; }
+  .live-dot.offline { background: #C44A6B; animation: none; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .team { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.2s; }
+  .team:hover { border-color: var(--line-strong); }
+  .team-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .team-name { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 500; color: var(--ink); }
+  .team-pct { font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .team-pct strong { font-family: 'Fraunces', serif; font-size: 16px; color: var(--saffron-deep); font-weight: 500; margin-right: 4px; }
+  .bar { height: 4px; background: var(--cream-deep); border-radius: 2px; overflow: hidden; margin-bottom: 14px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--saffron-glow), var(--saffron), var(--saffron-deep)); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 2px; }
+  .goal { padding: 12px 0; border-top: 1px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+  .goal:first-of-type { border-top: none; padding-top: 4px; }
+  .goal-text { font-size: 14px; color: var(--ink); margin-bottom: 4px; line-height: 1.45; }
+  .goal-owner { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+  .goal-meta { font-size: 11px; color: var(--saffron-deep); font-style: italic; margin-top: 3px; }
+  .controls { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .status-btn { font-family: inherit; font-size: 11.5px; font-weight: 500; padding: 6px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--cream); cursor: pointer; color: var(--ink-muted); transition: all 0.15s; white-space: nowrap; }
+  .status-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .status-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status-btn.active-not { background: var(--cream-deep); color: var(--ink); border-color: var(--ink-muted); }
+  .status-btn.active-prog { background: #FCE8B8; color: #7A4A0A; border-color: #D89C2C; }
+  .status-btn.active-done { background: #DCE9C5; color: var(--green-deep); border-color: var(--green-tea); }
+  .activity { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 24px; }
+  .activity-head { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
+  .activity-row { font-size: 13px; color: var(--ink-soft); padding: 8px 0; border-top: 1px dashed var(--line); line-height: 1.5; }
+  .activity-row:first-of-type { border-top: none; }
+  .activity-row .who { font-weight: 600; color: var(--ink); }
+  .activity-row .action-done { color: var(--green-deep); font-weight: 500; }
+  .activity-row .action-prog { color: #7A4A0A; font-weight: 500; }
+  .activity-row .action-not { color: var(--ink-muted); font-weight: 500; }
+  .activity-row .when { color: var(--ink-muted); font-size: 11px; margin-left: 4px; }
+  .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .action-btn { font-family: inherit; font-size: 13px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; color: var(--ink-soft); font-weight: 500; transition: all 0.15s; }
+  .action-btn:hover { border-color: var(--saffron); color: var(--saffron-deep); }
+  .footer { text-align: center; margin-top: 40px; font-family: 'Fraunces', serif; font-size: 13px; color: var(--ink-muted); font-style: italic; }
+  .footer .arabic { font-family: 'Amiri', serif; font-style: normal; font-size: 18px; color: var(--saffron-deep); display: block; margin-bottom: 4px; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes sweat { 0% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
+  .bakra-body { animation: bob 1.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .sweat-drop { animation: sweat 1.5s ease-in infinite; transform-origin: center; }
+  .completion-banner { background: linear-gradient(135deg, var(--green-tea), var(--green-deep)); color: var(--cream); text-align: center; padding: 16px 20px; border-radius: 12px; margin-bottom: 20px; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; display: none; }
+  .completion-banner.show { display: block; }
+  .completion-banner .arabic { font-family: 'Amiri', serif; font-size: 22px; display: block; margin-bottom: 4px; }
+  @media (max-width: 540px) {
+    body { padding: 16px 10px 40px; }
+    .hero { padding: 20px 16px 16px; }
+    .scene { height: 140px; }
+    .team-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .controls { width: 100%; justify-content: flex-start; }
+    .goal { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="ornament">✦ ⚜ ✦</div>
+
+<header>
+  <div class="eyebrow">Mindstorm Studios · Pre-holiday sprint</div>
+  <h1>The Bakra <em>Approaches</em> the Qasai</h1>
+  <p class="subtitle">A shared tracker for goals being pushed before Bakra Eid. Every goal you close advances the bakra one step closer to qurbani. Finish strong before the holidays.</p>
+</header>
+
+<div id="config-warning" class="config-warning" style="display:none;">
+  <strong>Setup incomplete.</strong> Please fill in your Supabase credentials in <code>config.js</code>. See <code>README.md</code> for the 4-step setup.
+</div>
+
+<div class="hero">
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="grass" patternUnits="userSpaceOnUse" width="20" height="6">
+          <path d="M0 6 L4 2 M8 6 L12 2 M16 6 L20 2" stroke="#9BAA6E" stroke-width="1" opacity="0.5"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="135" width="680" height="45" fill="#E8D9A8"/>
+      <rect x="0" y="135" width="680" height="45" fill="url(#grass)"/>
+      <line x1="0" y1="138" x2="680" y2="138" stroke="#B85D0E" stroke-width="0.5" stroke-dasharray="4 5" opacity="0.4"/>
+      <g transform="translate(60, 30)" opacity="0.55">
+        <circle cx="0" cy="6" r="6" fill="#FFFFFF"/>
+        <circle cx="10" cy="3" r="9" fill="#FFFFFF"/>
+        <circle cx="22" cy="6" r="7" fill="#FFFFFF"/>
+        <circle cx="32" cy="4" r="6" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(440, 18)" opacity="0.45">
+        <circle cx="0" cy="6" r="5" fill="#FFFFFF"/>
+        <circle cx="9" cy="3" r="7" fill="#FFFFFF"/>
+        <circle cx="19" cy="6" r="5" fill="#FFFFFF"/>
+      </g>
+      <circle cx="600" cy="40" r="22" fill="#FAC775" opacity="0.85"/>
+      <circle cx="600" cy="40" r="22" fill="none" stroke="#E8841A" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.5"/>
+      <g transform="translate(595, 65)" id="qasai-group">
+        <ellipse cx="22" cy="78" rx="20" ry="3" fill="#000000" opacity="0.15"/>
+        <rect x="14" y="20" width="16" height="40" rx="2" fill="#7B2D5E"/>
+        <rect x="14" y="20" width="16" height="6" fill="#5A1F44"/>
+        <path d="M14 30 L30 30 M14 38 L30 38" stroke="#5A1F44" stroke-width="0.5" opacity="0.6"/>
+        <circle cx="22" cy="10" r="11" fill="#E8B584"/>
+        <path d="M12 6 Q22 -4 32 6 Q30 2 22 1 Q14 2 12 6 Z" fill="#3D2817"/>
+        <path d="M18 14 Q19 16 21 14 M23 14 Q25 16 27 14" stroke="#3D2817" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        <path d="M19 17 Q22 18 25 17" stroke="#3D2817" stroke-width="0.6" fill="none"/>
+        <rect x="12" y="60" width="10" height="20" fill="#3D2817"/>
+        <rect x="22" y="60" width="10" height="20" fill="#3D2817"/>
+        <rect x="11" y="78" width="12" height="3" fill="#1A0E08"/>
+        <rect x="21" y="78" width="12" height="3" fill="#1A0E08"/>
+        <g transform="translate(30, 22) rotate(15)">
+          <rect x="0" y="0" width="4" height="14" fill="#6B4423"/>
+          <path d="M0 -2 L18 -2 L22 4 L18 10 L0 10 Z" fill="#C0C0C0" stroke="#888" stroke-width="0.5"/>
+          <path d="M0 -2 L18 -2" stroke="#FFFFFF" stroke-width="0.8" opacity="0.6"/>
+        </g>
+      </g>
+      <g id="bakra-group" transform="translate(40, 70)">
+        <g class="bakra-body">
+          <ellipse cx="38" cy="62" rx="22" ry="3" fill="#000000" opacity="0.12"/>
+          <ellipse cx="38" cy="45" rx="30" ry="20" fill="#FAF6EA" stroke="#5C3A22" stroke-width="1.2"/>
+          <circle cx="22" cy="38" r="6" fill="#FAF6EA"/>
+          <circle cx="32" cy="32" r="5" fill="#FAF6EA"/>
+          <circle cx="46" cy="33" r="5" fill="#FAF6EA"/>
+          <circle cx="56" cy="40" r="6" fill="#FAF6EA"/>
+          <circle cx="18" cy="48" r="5" fill="#FAF6EA"/>
+          <circle cx="58" cy="50" r="5" fill="#FAF6EA"/>
+          <ellipse cx="72" cy="35" rx="13" ry="11" fill="#FAF6EA" stroke="#5C3A22" stroke-width="1.2"/>
+          <path d="M67 28 Q60 18 66 14 Q68 20 70 27" fill="#D3D1C7" stroke="#5C3A22" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M77 28 Q84 18 78 14 Q76 20 74 27" fill="#D3D1C7" stroke="#5C3A22" stroke-width="1" stroke-linejoin="round"/>
+          <ellipse cx="63" cy="34" rx="3" ry="4" fill="#D3D1C7" stroke="#5C3A22" stroke-width="0.8"/>
+          <circle cx="78" cy="34" r="2" fill="#FFFFFF"/>
+          <circle cx="78.5" cy="34" r="1.3" fill="#2A1810"/>
+          <circle cx="78.8" cy="33.5" r="0.4" fill="#FFFFFF"/>
+          <ellipse cx="82" cy="40" rx="3" ry="1.8" fill="#F4C0D1"/>
+          <path d="M81 38.5 Q83 38 84 39" stroke="#5C3A22" stroke-width="0.5" fill="none"/>
+          <path d="M58 40 Q56 38 58 36" stroke="#5C3A22" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="60" cy="32" rx="4" ry="6" fill="#E8C9C0" transform="rotate(-25 60 32)"/>
+          <path d="M58 28 Q60 31 62 36" stroke="#C44A6B" stroke-width="0.5" fill="none"/>
+          <line x1="22" y1="62" x2="22" y2="78" stroke="#5C3A22" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="34" y1="63" x2="34" y2="78" stroke="#5C3A22" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="46" y1="63" x2="46" y2="78" stroke="#5C3A22" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="56" y1="62" x2="56" y2="78" stroke="#5C3A22" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="22" cy="79" rx="3" ry="1.5" fill="#2A1810"/>
+          <ellipse cx="34" cy="79" rx="3" ry="1.5" fill="#2A1810"/>
+          <ellipse cx="46" cy="79" rx="3" ry="1.5" fill="#2A1810"/>
+          <ellipse cx="56" cy="79" rx="3" ry="1.5" fill="#2A1810"/>
+          <path d="M8 40 Q3 36 6 32" stroke="#5C3A22" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M6 32 Q5 30 6 28" stroke="#5C3A22" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <g class="sweat-drop" id="sweat" opacity="0">
+            <path d="M85 22 Q88 26 85 30 Q82 26 85 22 Z" fill="#7DB3E8" stroke="#4A7BAE" stroke-width="0.4"/>
+          </g>
+          <circle cx="14" cy="20" r="9" fill="#E8841A" stroke="#B85D0E" stroke-width="1"/>
+          <text x="14" y="24" text-anchor="middle" font-size="10" fill="#FFFFFF" font-family="'Fraunces', serif" font-weight="500" id="pct-badge">0%</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="quip" id="quip">Just chilling. Plenty of grass left.</p>
+</div>
+
+<div class="completion-banner" id="completion-banner">
+  <span class="arabic">عيد مبارك</span>
+  All goals closed. Eid Mubarak, team. The bakra has done his duty.
+</div>
+
+<div class="id-bar">
+  <label for="who-select">I am</label>
+  <select id="who-select"></select>
+  <span class="live-status"><span class="live-dot" id="live-dot"></span><span id="live-text">Connecting...</span></span>
+</div>
+
+<div class="summary">
+  <div class="metric accent">
+    <div class="metric-label">Overall</div>
+    <div class="metric-value" id="m-overall">0%</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Done</div>
+    <div class="metric-value" id="m-done">0 / 30</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">In progress</div>
+    <div class="metric-value" id="m-prog">0</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Not started</div>
+    <div class="metric-value" id="m-not">30</div>
+  </div>
+</div>
+
+<div id="teams"></div>
+
+<div class="activity">
+  <div class="activity-head">Recent activity</div>
+  <div id="activity-rows"><div class="activity-row">No updates yet. Be the first to move the bakra forward.</div></div>
+</div>
+
+<div class="actions">
+  <button class="action-btn" id="refresh-btn">Refresh now</button>
+  <button class="action-btn" id="reset-btn">Reset everything (admin)</button>
+</div>
+
+<div class="footer">
+  <span class="arabic">عيد مبارك</span>
+  Eid Mubarak from the Mindstorm team
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
